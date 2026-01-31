@@ -1,0 +1,27 @@
+<div class="timeline-container">
+    <div class="add-note">
+        <textarea [(ngModel)]="newNoteContent" placeholder="Add a note..." rows="2" (keydown.enter)="addNote()">
+        </textarea>
+        <button (click)="addNote()" [disabled]="!newNoteContent.trim()">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+
+    <div class="timeline-list">
+        <div class="timeline-item" *ngFor="let note of notes" [class.system]="note.type !== 'note'">
+            <div class="timeline-icon">
+                <i [class]="getIcon(note.type)"></i>
+            </div>
+            <div class="timeline-content">
+                <div class="note-header">
+                    <span class="note-date">{{ note.createdAt | date:'MMM d, h:mm a' }}</span>
+                </div>
+                <p>{{ note.content }}</p>
+            </div>
+        </div>
+
+        <div class="empty-state" *ngIf="notes.length === 0">
+            <p>No notes yet. Start tracking your history!</p>
+        </div>
+    </div>
+</div>

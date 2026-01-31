@@ -1,0 +1,53 @@
+<nav class="navbar" *ngIf="authService.isLoggedIn()">
+  <div class="container">
+    <a routerLink="/" class="navbar-brand">Job Tracker</a>
+    <ul class="navbar-nav">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+      <li><a routerLink="/jobs" routerLinkActive="active">Applications</a></li>
+      <li><a routerLink="/kanban" routerLinkActive="active">Board</a></li>
+      <li>
+        <button class="theme-toggle" (click)="themeService.toggleTheme()">
+          <i class="fas" [class.fa-moon]="!themeService.isDark()" [class.fa-sun]="themeService.isDark()"></i>
+        </button>
+      </li>
+      <li class="notification-menu" #notificationMenu>
+        <button class="icon-btn" (click)="toggleNotifications()">
+          <i class="fas fa-bell"></i>
+          <span class="badge" *ngIf="notificationService.getNotificationCount() > 0">
+            {{ notificationService.getNotificationCount() }}
+          </span>
+        </button>
+        <div class="dropdown-menu notifications-dropdown" *ngIf="showNotifications">
+          <div class="dropdown-header">Notifications</div>
+          <div class="notification-list">
+            <div *ngFor="let note of notificationService.notifications$ | async" class="notification-item">
+              <i class="fas" [class.fa-clock]="note.type === 'deadline'"
+                [class.fa-calendar-check]="note.type === 'interview'"></i>
+              <div class="note-content">
+                <p>{{ note.message }}</p>
+                <small>{{ note.date | date:'short' }}</small>
+              </div>
+            </div>
+            <div *ngIf="notificationService.getNotificationCount() === 0" class="empty-state">
+              No new notifications
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="profile-menu" #profileMenu>
+        <div class="avatar" (click)="toggleDropdown()">
+          {{ getInitials() }}
+        </div>
+        <div class="dropdown-menu" *ngIf="showDropdown">
+          <a routerLink="/profile" (click)="showDropdown = false">View Profile</a>
+          <a (click)="logout()">Logout</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container main-content">
+  <router-outlet></router-outlet>
+</div>
+<!-- Trigger Rebuild -->

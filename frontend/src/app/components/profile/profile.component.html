@@ -1,0 +1,49 @@
+<div class="profile-container fade-in">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="avatar-large">
+                {{ getInitials() }}
+            </div>
+            <h2>{{ user?.username }}</h2>
+            <p class="role">Job Seeker</p>
+        </div>
+
+        <div class="profile-details">
+            <div class="detail-item">
+                <label>Email Address</label>
+                <p>{{ user?.email }}</p>
+            </div>
+            <div class="detail-item">
+                <label>Member Since</label>
+                <p>November 2025</p>
+            </div>
+            <div class="detail-item">
+                <label>Account Status</label>
+                <span class="status-active">Active</span>
+            </div>
+
+            <div class="detail-item resume-section">
+                <label>Resume</label>
+                <div *ngIf="user?.resume" class="current-resume">
+                    <a [href]="getResumeUrl()" target="_blank" class="btn-link">
+                        <i class="fas fa-file-pdf"></i> View Current Resume
+                    </a>
+                </div>
+
+                <div class="upload-box">
+                    <input type="file" (change)="onFileSelected($event)" accept=".pdf" id="resumeUpload"
+                        class="file-input">
+                    <label for="resumeUpload" class="btn btn-secondary">
+                        <i class="fas fa-upload"></i> {{ selectedFile ? selectedFile.name : 'Upload New Resume' }}
+                    </label>
+                    <button *ngIf="selectedFile" (click)="uploadResume()" class="btn btn-primary btn-sm">
+                        Save
+                    </button>
+                </div>
+                <p *ngIf="uploadMessage" [class.success]="uploadMessage.includes('successfully')" class="message">
+                    {{ uploadMessage }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

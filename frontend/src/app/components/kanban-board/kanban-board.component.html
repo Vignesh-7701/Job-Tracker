@@ -1,0 +1,81 @@
+<div class="board-container fade-in">
+    <div class="board-header">
+        <h2>Job Board</h2>
+        <p>Drag and drop applications to update their status</p>
+    </div>
+
+    <div class="board-columns" cdkDropListGroup>
+        <!-- Applied Column -->
+        <div class="board-column">
+            <div class="column-header applied">
+                <h3>Applied</h3>
+                <span class="count">{{ applied.length }}</span>
+            </div>
+            <div class="column-content" id="applied-list" cdkDropList [cdkDropListData]="applied"
+                (cdkDropListDropped)="drop($event)">
+                <div class="job-card" *ngFor="let job of applied" cdkDrag>
+                    <div class="card-content">
+                        <h4>{{ job.company }}</h4>
+                        <p>{{ job.position }}</p>
+                        <small>{{ job.dateApplied | date }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interviewing Column -->
+        <div class="board-column">
+            <div class="column-header interviewing">
+                <h3>Interviewing</h3>
+                <span class="count">{{ interviewing.length }}</span>
+            </div>
+            <div class="column-content" id="interviewing-list" cdkDropList [cdkDropListData]="interviewing"
+                (cdkDropListDropped)="drop($event)">
+                <div class="job-card" *ngFor="let job of interviewing" cdkDrag>
+                    <div class="card-content">
+                        <h4>{{ job.company }}</h4>
+                        <p>{{ job.position }}</p>
+                        <small *ngIf="job.interviewDate" class="interview-date">
+                            <i class="fas fa-calendar"></i> {{ job.interviewDate | date:'shortDate' }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Offer Column -->
+        <div class="board-column">
+            <div class="column-header offer">
+                <h3>Offer</h3>
+                <span class="count">{{ offer.length }}</span>
+            </div>
+            <div class="column-content" id="offer-list" cdkDropList [cdkDropListData]="offer"
+                (cdkDropListDropped)="drop($event)">
+                <div class="job-card" *ngFor="let job of offer" cdkDrag>
+                    <div class="card-content">
+                        <h4>{{ job.company }}</h4>
+                        <p>{{ job.position }}</p>
+                        <small class="success-text">Congratulations!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rejected Column -->
+        <div class="board-column">
+            <div class="column-header rejected">
+                <h3>Rejected</h3>
+                <span class="count">{{ rejected.length }}</span>
+            </div>
+            <div class="column-content" id="rejected-list" cdkDropList [cdkDropListData]="rejected"
+                (cdkDropListDropped)="drop($event)">
+                <div class="job-card" *ngFor="let job of rejected" cdkDrag>
+                    <div class="card-content">
+                        <h4>{{ job.company }}</h4>
+                        <p>{{ job.position }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

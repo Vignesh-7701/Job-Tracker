@@ -1,0 +1,89 @@
+<div class="dashboard-container fade-in">
+    <header class="dashboard-header">
+        <h2>Welcome Back!</h2>
+        <p>Here's an overview of your job search progress.</p>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card total">
+            <div class="icon-wrapper">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Total Applications</h3>
+                <p>{{ totalApplied }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card interviewing">
+            <div class="icon-wrapper">
+                <i class="fas fa-user-clock"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Interviewing</h3>
+                <p>{{ interviewing }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card offer">
+            <div class="icon-wrapper">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Offers</h3>
+                <p>{{ offers }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card rejected">
+            <div class="icon-wrapper">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Rejected</h3>
+                <p>{{ rejected }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-section fade-in">
+        <div class="chart-container">
+            <h3>Status Distribution</h3>
+            <canvas baseChart [data]="pieChartData" [type]="pieChartType" [options]="pieChartOptions">
+            </canvas>
+        </div>
+    </div>
+
+    <div class="interviews-section fade-in" *ngIf="upcomingInterviews.length > 0">
+        <h3>Upcoming Interviews</h3>
+        <div class="interviews-grid">
+            <div class="interview-card" *ngFor="let job of upcomingInterviews">
+                <div class="interview-date">
+                    <span class="day">{{ job.interviewDate | date:'d' }}</span>
+                    <span class="month">{{ job.interviewDate | date:'MMM' }}</span>
+                </div>
+                <div class="interview-details">
+                    <h4>{{ job.company }}</h4>
+                    <p>{{ job.position }}</p>
+                    <span class="time">{{ job.interviewDate | date:'shortTime' }}</span>
+                </div>
+                <button class="timeline-btn" (click)="openTimeline(job)" title="View History">
+                    <i class="fas fa-history"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline Modal -->
+    <div class="modal-overlay" *ngIf="showTimeline" (click)="closeTimeline()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h3>{{ selectedJobCompany }} - History</h3>
+                <button class="close-btn" (click)="closeTimeline()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <app-timeline [jobId]="selectedJobId!"></app-timeline>
+            </div>
+        </div>
+    </div>
+</div>

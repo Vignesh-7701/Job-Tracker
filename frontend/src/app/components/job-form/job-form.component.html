@@ -1,0 +1,65 @@
+<div class="form-container fade-in">
+    <div class="form-card">
+        <div class="form-header">
+            <h2>{{ isEditMode ? 'Edit Application' : 'New Application' }}</h2>
+            <p>{{ isEditMode ? 'Update the details below' : 'Track a new job opportunity' }}</p>
+        </div>
+
+        <form [formGroup]="jobForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" formControlName="company" class="form-control"
+                        placeholder="e.g. Google">
+                </div>
+
+                <div class="form-group">
+                    <label for="position">Position Title</label>
+                    <input type="text" id="position" formControlName="position" class="form-control"
+                        placeholder="e.g. Senior Developer">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Application Status</label>
+                    <div class="select-wrapper">
+                        <select id="status" formControlName="status" class="form-control">
+                            <option value="Applied">Applied</option>
+                            <option value="Interviewing">Interviewing</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateApplied">Date Applied</label>
+                    <input type="date" id="dateApplied" formControlName="dateApplied" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="interviewDate">Interview Date</label>
+                    <input type="datetime-local" id="interviewDate" formControlName="interviewDate"
+                        class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="deadline">Application Deadline</label>
+                    <input type="date" id="deadline" formControlName="deadline" class="form-control">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" formControlName="notes" class="form-control" rows="4"
+                        placeholder="Add any specific details, interview notes, or contacts..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a routerLink="/jobs" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary" [disabled]="!jobForm.valid">
+                    {{ isEditMode ? 'Update Application' : 'Save Application' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
